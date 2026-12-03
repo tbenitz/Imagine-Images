@@ -1,15 +1,13 @@
 # Imagine Images
+Independent static image generation studio. No iframe or hosted inference API. Uses ONNX Runtime Web and the same MiniT2I INT8 model as cfahlgren1/imagine, with a custom UI and compatible tokenizer, seeded noise and image conversion.
 
-A responsive browser workspace embedding the original [Imagine](https://huggingface.co/spaces/cfahlgren1/imagine) Space by cfahlgren1. Image generation is handled by the upstream app, not a separate API or a reimplementation. The wrapper provides fullscreen, reload and a direct launch fallback.
+## Run
+Enable GitHub Pages: Settings > Pages > Deploy from branch > main > root. Use Chrome or Edge with WebGPU and enough memory. Click Load AI model, then enter a prompt and Generate images. First run downloads approximately 313 MB; Cache Storage is used when permitted. Runtime dependencies are loaded from jsDelivr and model weights from Hugging Face. No prompt is sent to those services by the application.
 
-## GitHub Pages
+## Features
+Prompt, style suffixes, seed, random seed, optional live generation, sequential batches, session gallery, PNG downloads and fullscreen. Native output is 512 x 512. No claimed support for other resolutions or CPU fallback. Browser inference has not yet been hardware-tested in this environment.
 
-In Settings → Pages, select Deploy from a branch, main, / (root), then Save. The expected URL is https://tbenitz.github.io/Imagine-Images/.
-
-## Requirements
-
-A WebGPU-capable browser and sufficient GPU/system memory. Initial model downloads require network access. Embedded operation depends on upstream availability and browser security restrictions; use Open original if necessary. Offline operation and GPU inference have not been validated.
-
-## Credit
-
-Original AI studio: cfahlgren1/imagine on Hugging Face. No upstream source or model weights are redistributed by this wrapper.
+## Credits
+Model: https://huggingface.co/cfahlgren1/MiniT2I-B-16-MF-compact-webgpu-int8
+Original MIT-licensed Imagine engine and tokenizer design: https://huggingface.co/spaces/cfahlgren1/imagine
+Upstream model and runtime retain their respective licenses.
